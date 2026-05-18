@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: logistics-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: corepack enable && pnpm install && pnpm build
+    startCommand: node dist/server.js
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: LOG_LEVEL
+        value: info
+      - key: JWT_EXPIRES_IN
+        value: "86400"
+      - key: SWAGGER_ENABLED
+        value: "true"
+      - key: OTEL_ENABLED
+        value: "false"
+      - key: MONGO_DB_NAME
+        value: logistics
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SEED_USERNAME
+        sync: false
+      - key: SEED_PASSWORD
+        sync: false
